@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ARSHAM KAFAIE LOTFI — Official Site & Game Hub</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Montserrat & Vazirmatn -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&family=Vazirmatn:wght@300;400;700;900&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            white: '#FAF7F2',
+                            cream: '#F2EBDC',
+                            sand: '#E3D7C3',
+                            brown: '#4A3728',
+                            darkbrown: '#231810',
+                            accent: '#C68B59',
+                            nike: '#111111'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Vazirmatn', 'sans-serif'],
+                        en: ['Montserrat', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #FAF7F2;
+            color: #231810;
+            font-family: 'Vazirmatn', sans-serif;
+            overflow-x: hidden;
+            user-select: none;
+        }
+
+        .font-en {
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        /* Minimal Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FAF7F2;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #4A3728;
+            border-radius: 3px;
+        }
+
+        /* Canvas Game Styling */
+        #skateCanvas {
+            background: linear-gradient(180deg, #F2EBDC 0%, #E3D7C3 100%);
+            border-radius: 1.5rem;
+            box-shadow: inset 0 0 20px rgba(74, 55, 40, 0.08);
+        }
+
+        /* Minimal Card Hover */
+        .min-card {
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .min-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px -15px rgba(35, 24, 16, 0.08);
+        }
+
+        /* Target shooting item */
+        .target-box {
+            transition: transform 0.1s ease;
+        }
+        .target-box:active {
+            transform: scale(0.9);
+        }
+    </style>
+</head>
+<body class="selection:bg-brand-brown selection:text-brand-white">
+
+    <!-- Header Navigation -->
+    <header class="fixed w-full z-50 top-0 py-4 px-4 md:px-8">
+        <div class="max-w-6xl mx-auto flex justify-between items-center bg-brand-cream/90 backdrop-blur-md border border-brand-sand/60 rounded-full px-6 py-3 shadow-sm">
+            <a href="#" class="font-en font-black text-xl md:text-2xl tracking-tighter text-brand-darkbrown flex items-center gap-2">
+                <span>ARSHAM</span>
+                <span class="text-[10px] px-2 py-0.5 bg-brand-darkbrown text-brand-white rounded-full font-normal tracking-normal">1393</span>
+            </a>
+            
+            <nav class="hidden md:flex items-center gap-8 font-en text-xs font-bold tracking-widest text-brand-brown">
+                <a href="#games" class="hover:text-brand-accent transition">GAME HUB</a>
+                <a href="#profile" class="hover:text-brand-accent transition">PROFILE</a>
+                <a href="#daroos" class="hover:text-brand-accent transition">DAROOS SQUAD</a>
+            </nav>
+
+            <div class="flex items-center gap-2">
+                <span class="font-en text-[11px] font-black tracking-widest bg-brand-nike text-white px-3 py-1.5 rounded-full flex items-center gap-1.5">
+                    <i class="fa-solid fa-check text-green-400 text-[10px]"></i> NIKE / PULL&BEAR
+                </span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Hero + Game Hub First -->
+    <section id="games" class="pt-28 pb-16 px-4 max-w-6xl mx-auto">
+        
+        <!-- Hero Intro text -->
+        <div class="text-center mb-12">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 bg-brand-sand/50 border border-brand-brown/10 rounded-full mb-4">
+                <span class="w-2 h-2 rounded-full bg-brand-accent animate-pulse"></span>
+                <span class="font-en text-xs font-bold tracking-widest text-brand-darkbrown uppercase">Official Arsham Kafaie Lotfi Arena</span>
+            </div>
+            
+            <h1 class="font-en text-4xl md:text-7xl font-black text-brand-darkbrown uppercase tracking-tight mb-2">
+                <span id="typed-text"></span>
+            </h1>
+            <p class="text-brand-brown font-medium text-sm md:text-base max-w-xl mx-auto">
+                متولد ۱۳۹۳ • ساکن دروس • گيمر، اسکيت‌باز و تیرانداز حرفه‌ای
+            </p>
+        </div>
+
+        <!-- Game Selector Tabs -->
+        <div class="flex justify-center gap-2 md:gap-4 mb-8">
+            <button onclick="switchGame('skate')" id="btn-skate" class="px-5 py-2.5 rounded-full font-en font-bold text-xs md:text-sm tracking-wider bg-brand-darkbrown text-brand-white transition shadow-md">
+                <i class="fa-solid fa-person-skateboarding ms-1"></i> SKATE RUNNER
+            </button>
+            <button onclick="switchGame('aim')" id="btn-aim" class="px-5 py-2.5 rounded-full font-en font-bold text-xs md:text-sm tracking-wider bg-brand-cream border border-brand-sand text-brand-brown hover:bg-brand-sand transition">
+                <i class="fa-solid fa-crosshair ms-1"></i> AIM TRAINER
+            </button>
+            <button onclick="switchGame('react')" id="btn-react" class="px-5 py-2.5 rounded-full font-en font-bold text-xs md:text-sm tracking-wider bg-brand-cream border border-brand-sand text-brand-brown hover:bg-brand-sand transition">
+                <i class="fa-solid fa-bolt ms-1"></i> SPEED TEST
+            </button>
+        </div>
+
+        <!-- GAME CONTAINER AREA -->
+        <div class="bg-brand-cream border border-brand-sand/80 rounded-3xl p-4 md:p-8 max-w-3xl mx-auto shadow-sm relative min-h-[380px] flex flex-col justify-center">
+            
+            <!-- GAME 1: SKATE RUNNER -->
+            <div id="game-skate-container" class="w-full">
+                <div class="flex justify-between items-center mb-4 px-2 font-en text-xs md:text-sm font-bold text-brand-darkbrown">
+                    <div>SCORE: <span id="skate-score" class="text-brand-accent text-lg">0</span></div>
+                    <div class="text-slate-500">CONTROL: [SPACE] OR CLICK TO JUMP</div>
+                    <div>BEST: <span id="skate-high" class="text-brand-brown text-lg">0</span></div>
+                </div>
+                
+                <div class="relative w-full overflow-hidden rounded-2xl">
+                    <canvas id="skateCanvas" width="680" height="260" class="w-full h-auto cursor-pointer"></canvas>
+                    
+                    <div id="skate-overlay" class="absolute inset-0 bg-brand-darkbrown/85 backdrop-blur-sm rounded-2xl flex flex-col items-center justify-center p-6 text-white text-center">
+                        <i class="fa-solid fa-person-skateboarding text-5xl text-brand-accent mb-3"></i>
+                        <h3 class="font-en text-2xl font-black mb-1">SKATE RUNNER</h3>
+                        <p class="text-xs text-brand-sand mb-5">از مانع‌ها بپر و آیکون‌های Nike رو جمع کن!</p>
+                        <button onclick="startSkateGame()" class="px-6 py-2.5 bg-brand-accent text-brand-darkbrown font-en font-bold text-sm rounded-full hover:bg-white transition shadow-lg">
+                            START SKATING
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- GAME 2: AIM TRAINER (Shooting Range) -->
+            <div id="game-aim-container" class="w-full hidden">
+                <div class="flex justify-between items-center mb-4 px-2 font-en text-xs md:text-sm font-bold text-brand-darkbrown">
+                    <div>TARGETS HIT: <span id="aim-score" class="text-brand-accent text-lg">0</span></div>
+                    <div>TIME: <span id="aim-timer" class="text-brand-brown text-lg">20</span>s</div>
+                </div>
+
+                <div id="aim-board" class="relative w-full h-[260px] bg-brand-sand/40 border border-brand-sand rounded-2xl overflow-hidden cursor-crosshair">
+                    <div id="aim-overlay" class="absolute inset-0 bg-brand-darkbrown/85 backdrop-blur-sm rounded-2xl flex flex-col items-center justify-center p-6 text-white text-center z-10">
+                        <i class="fa-solid fa-bullseye text-5xl text-brand-accent mb-3"></i>
+                        <h3 class="font-en text-2xl font-black mb-1">DAROOS SHOOTING RANGE</h3>
+                        <p class="text-xs text-brand-sand mb-5">تست سرعت و دقت نشانه گیری آرشام!</p>
+                        <button onclick="startAimGame()" class="px-6 py-2.5 bg-brand-accent text-brand-darkbrown font-en font-bold text-sm rounded-full hover:bg-white transition shadow-lg">
+                            START SHOOTING
+                        </button>
+                    </div>
+
+                    <!-- Target Element -->
+                    <div id="aim-target" onclick="hitTarget()" class="hidden absolute w-12 h-12 rounded-full bg-brand-darkbrown border-2 border-brand-accent flex items-center justify-center text-white cursor-pointer target-box shadow-md">
+                        <i class="fa-solid fa-crosshair text-lg text-brand-accent"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- GAME 3: REACTION SPEED TEST -->
+            <div id="game-react-container" class="w-full hidden">
+                <div id="react-board" onclick="handleReactClick()" class="w-full h-[280px] rounded-2xl bg-brand-brown text-brand-white flex flex-col items-center justify-center p-6 cursor-pointer transition-colors duration-200 text-center">
+                    <i class="fa-solid fa-stopwatch text-5xl mb-3 text-brand-accent" id="react-icon"></i>
+                    <h3 class="font-en text-2xl font-black mb-2" id="react-title">REACTION SPEED TEST</h3>
+                    <p class="text-xs text-brand-sand max-w-xs" id="react-desc">روی این باکس کلیک کن و وقتی رنگش سبز شد سریع کلیک کن تا رکوردت ثبت بشه!</p>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Arsham Minimal Profile Section -->
+    <section id="profile" class="py-20 px-4 border-t border-brand-sand/60 bg-brand-cream/30">
+        <div class="max-w-5xl mx-auto">
+            
+            <div class="text-center mb-12">
+                <span class="font-en text-xs font-black tracking-[0.3em] text-brand-accent uppercase block mb-1">SPECIFICATIONS</span>
+                <h2 class="font-en text-3xl md:text-4xl font-black text-brand-darkbrown uppercase">ARSHAM KAFAIE LOTFI</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                
+                <!-- Card 1 -->
+                <div class="min-card bg-brand-white p-8 rounded-3xl border border-brand-sand/80">
+                    <div class="w-12 h-12 bg-brand-cream rounded-2xl flex items-center justify-center text-brand-darkbrown font-en font-bold text-xl mb-4">
+                        <i class="fa-solid fa-location-dot"></i>
+                    </div>
+                    <span class="font-en text-[10px] font-black text-brand-accent tracking-widest uppercase">LOCATION</span>
+                    <h3 class="text-2xl font-bold text-brand-darkbrown mt-1">بچه دروس</h3>
+                    <p class="text-xs text-brand-brown/70 mt-2 leading-relaxed">تهران، منطقه ۳ • مرکز فرماندهی و استقرار رسمی آرشام.</p>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="min-card bg-brand-white p-8 rounded-3xl border border-brand-sand/80">
+                    <div class="w-12 h-12 bg-brand-cream rounded-2xl flex items-center justify-center text-brand-darkbrown font-en font-bold text-xl mb-4">
+                        <i class="fa-solid fa-shirt"></i>
+                    </div>
+                    <span class="font-en text-[10px] font-black text-brand-accent tracking-widest uppercase">OUTFIT & STYLE</span>
+                    <h3 class="font-en text-2xl font-black text-brand-darkbrown mt-1">STREETWEAR</h3>
+                    <p class="text-xs text-brand-brown/70 mt-2 leading-relaxed">علاقه‌مند برندهای نایک و Pull&Bear با تم لوکس و ساده.</p>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="min-card bg-brand-white p-8 rounded-3xl border border-brand-sand/80">
+                    <div class="w-12 h-12 bg-brand-cream rounded-2xl flex items-center justify-center text-brand-darkbrown font-en font-bold text-xl mb-4">
+                        <i class="fa-solid fa-gamepad"></i>
+                    </div>
+                    <span class="font-en text-[10px] font-black text-brand-accent tracking-widest uppercase">SKILLS</span>
+                    <h3 class="text-2xl font-bold text-brand-darkbrown mt-1">گیمر و تیرانداز</h3>
+                    <p class="text-xs text-brand-brown/70 mt-2 leading-relaxed">تخصص در بازی‌های اکشن، تمرکز بالا و سرعت عکس‌العمل فوق‌العاده.</p>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Daroos Squad Section -->
+    <section id="daroos" class="py-20 px-4 max-w-5xl mx-auto">
+        <div class="bg-brand-darkbrown text-brand-white rounded-3xl p-8 md:p-14 text-center relative overflow-hidden shadow-xl">
+            <span class="font-en text-[10px] tracking-[0.4em] text-brand-accent uppercase block mb-3">DAROOS ELITE SQUAD</span>
+            <h3 class="text-2xl md:text-4xl font-black leading-tight mb-4">
+                "آرشام کفایی لطفی؛ پرچمدار و گیمر ارشد دروس!"
+            </h3>
+            <p class="text-brand-sand text-xs md:text-sm max-w-lg mx-auto leading-relaxed">
+                طراحی شده اختصاصی برای داداش گلم. بدون شلوغی، باکلاس، مینیمال و آماده برای نشان دادن به تمام رفقا.
+            </p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-8 text-center border-t border-brand-sand text-xs text-brand-brown">
+        <p class="font-en font-bold tracking-widest uppercase mb-1">ARSHAM KAFAIE LOTFI © 2026</p>
+        <p class="text-[11px] text-brand-brown/60">BUILT WITH ULTRA CLEAN MINIMALIST STYLE</p>
+    </footer>
+
+    <!-- Scripts Logic -->
+    <script>
+        // --- 1. Typewriter Animation ---
+        const nameText = "ARSHAM KAFAIE LOTFI";
+        let typeIndex = 0;
+        const typedElement = document.getElementById("typed-text");
+
+        function typeName() {
+            if (typeIndex < nameText.length) {
+                typedElement.innerHTML += nameText.charAt(typeIndex);
+                typeIndex++;
+                setTimeout(typeName, 100);
+            }
+        }
+        window.onload = () => {
+            typeName();
+            initSkateGame();
+        };
+
+        // --- 2. Switch Between Games ---
+        function switchGame(gameType) {
+            document.getElementById('game-skate-container').classList.add('hidden');
+            document.getElementById('game-aim-container').classList.add('hidden');
+            document.getElementById('game-react-container').classList.add('hidden');
+
+            document.getElementById('btn-skate').className = "px-5 py-2.5 rounded-full font-en font-bold text-xs md:text-sm tracking-wider bg-brand-cream border border-brand-sand text-brand-brown hover:bg-brand-sand transition";
+            document.getElementById('btn-aim').className = "px-5 py-2.5 rounded-full font-en font-bold text-xs md:text-sm tracking-wider bg-brand-cream border border-brand-sand text-brand-brown hover:bg-brand-sand transition";
+            document.getElementById('btn-react').className = "px-5 py-2.5 rounded-full font-en font-bold text-xs md:text-sm tracking-wider bg-brand-cream border border-brand-sand text-brand-brown hover:bg-brand-sand transition";
+
+            if (gameType === 'skate') {
+                document.getElementById('game-skate-container').classList.remove('hidden');
+                document.getElementById('btn-skate').className = "px-5 py-2.5 rounded-full font-en font-bold text-xs md:text-sm tracking-wider bg-brand-darkbrown text-brand-white transition shadow-md";
+            } else if (gameType === 'aim') {
+                document.getElementById('game-aim-container').classList.remove('hidden');
+                document.getElementById('btn-aim').className = "px-5 py-2.5 rounded-full font-en font-bold text-xs md:text-sm tracking-wider bg-brand-darkbrown text-brand-white transition shadow-md";
+            } else if (gameType === 'react') {
+                document.getElementById('game-react-container').classList.remove('hidden');
+                document.getElementById('btn-react').className = "px-5 py-2.5 rounded-full font-en font-bold text-xs md:text-sm tracking-wider bg-brand-darkbrown text-brand-white transition shadow-md";
+            }
+        }
+
+        // --- 3. GAME 1: SKATE RUNNER (Canvas Engine) ---
+        const skateCanvas = document.getElementById("skateCanvas");
+        const skateCtx = skateCanvas.getContext("2d");
+        let skateRunning = false;
+        let skateScore = 0;
+        let skateHigh = 0;
+        let skateFrame = 0;
+        let skateAnimation;
+
+        const skater = {
+            x: 60,
+            y: 180,
+            width: 30,
+            height: 40,
+            velocityY: 0,
+            gravity: 0.7,
+            isJumping: false,
+            groundY: 180
+        };
+
+        let obstacles = [];
+        let nikeItems = [];
+        let skateSpeed = 5;
+
+        function initSkateGame() {
+            skateCtx.fillStyle = "#E3D7C3";
+            skateCtx.fillRect(0, 0, skateCanvas.width, skateCanvas.height);
+        }
+
+        function startSkateGame() {
+            document.getElementById("skate-overlay").style.display = "none";
+            skateRunning = true;
+            skateScore = 0;
+            obstacles = [];
+            nikeItems = [];
+            skateSpeed = 5;
+            skater.y = skater.groundY;
+            skater.velocityY = 0;
+            skater.isJumping = false;
+            document.getElementById("skate-score").innerText = "0";
+
+            window.removeEventListener("keydown", skateJump);
+            skateCanvas.removeEventListener("click", skateJump);
+
+            window.addEventListener("keydown", (e) => {
+                if (e.code === "Space") {
+                    e.preventDefault();
+                    skateJump();
+                }
+            });
+            skateCanvas.addEventListener("click", skateJump);
+
+            runSkateLoop();
+        }
+
+        function skateJump() {
+            if (!skater.isJumping && skateRunning) {
+                skater.velocityY = -12;
+                skater.isJumping = true;
+            }
+        }
+
+        function runSkateLoop() {
+            if (!skateRunning) return;
+
+            skateCtx.clearRect(0, 0, skateCanvas.width, skateCanvas.height);
+            skateFrame++;
+
+            // Draw Ground
+            skateCtx.fillStyle = "#231810";
+            skateCtx.fillRect(0, 220, skateCanvas.width, 40);
+
+            // Skater Physics
+            skater.velocityY += skater.gravity;
+            skater.y += skater.velocityY;
+
+            if (skater.y >= skater.groundY) {
+                skater.y = skater.groundY;
+                skater.isJumping = false;
+            }
+
+            // Draw Skater
+            skateCtx.fillStyle = "#4A3728";
+            skateCtx.fillRect(skater.x + 8, skater.y, 16, 28); // Body
+            skateCtx.fillStyle = "#231810";
+            skateCtx.beginPath();
+            skateCtx.arc(skater.x + 16, skater.y - 6, 8, 0, Math.PI * 2); // Head
+            skateCtx.fill();
+            // Board
+            skateCtx.fillStyle = "#C68B59";
+            skateCtx.fillRect(skater.x - 4, skater.y + 28, 40, 5);
+
+            // Spawn Obstacles
+            if (skateFrame % 100 === 0) {
+                obstacles.push({ x: skateCanvas.width, y: 195, width: 20, height: 25 });
+            }
+
+            // Spawn Nike Coins
+            if (skateFrame % 150 === 0) {
+                nikeItems.push({ x: skateCanvas.width, y: 130 + Math.random() * 30, size: 12 });
+            }
+
+            // Handle Obstacles
+            for (let i = obstacles.length - 1; i >= 0; i--) {
+                let obs = obstacles[i];
+                obs.x -= skateSpeed;
+
+                skateCtx.fillStyle = "#231810";
+                skateCtx.fillRect(obs.x, obs.y, obs.width, obs.height);
+
+                // Collision
+                if (
+                    skater.x < obs.x + obs.width &&
+                    skater.x + skater.width > obs.x &&
+                    skater.y < obs.y + obs.height &&
+                    skater.y + skater.height > obs.y
+                ) {
+                    endSkateGame();
+                    return;
+                }
+
+                if (obs.x + obs.width < 0) {
+                    obstacles.splice(i, 1);
+                    skateScore += 10;
+                    document.getElementById("skate-score").innerText = skateScore;
+                }
+            }
+
+            // Handle Nike Items
+            for (let i = nikeItems.length - 1; i >= 0; i--) {
+                let item = nikeItems[i];
+                item.x -= skateSpeed;
+
+                skateCtx.fillStyle = "#111111";
+                skateCtx.beginPath();
+                skateCtx.arc(item.x, item.y, item.size, 0, Math.PI * 2);
+                skateCtx.fill();
+                skateCtx.fillStyle = "#FAF7F2";
+                skateCtx.font = "bold 9px Montserrat";
+                skateCtx.fillText("N", item.x - 3, item.y + 3);
+
+                if (
+                    skater.x < item.x + item.size &&
+                    skater.x + skater.width > item.x - item.size &&
+                    skater.y < item.y + item.size &&
+                    skater.y + skater.height > item.y - item.size
+                ) {
+                    nikeItems.splice(i, 1);
+                    skateScore += 30;
+                    document.getElementById("skate-score").innerText = skateScore;
+                }
+
+                if (item.x + item.size < 0) {
+                    nikeItems.splice(i, 1);
+                }
+            }
+
+            skateAnimation = requestAnimationFrame(runSkateLoop);
+        }
+
+        function endSkateGame() {
+            skateRunning = false;
+            cancelAnimationFrame(skateAnimation);
+            if (skateScore > skateHigh) {
+                skateHigh = skateScore;
+                document.getElementById("skate-high").innerText = skateHigh;
+            }
+            const overlay = document.getElementById("skate-overlay");
+            overlay.style.display = "flex";
+            overlay.querySelector("h3").innerText = "GAME OVER";
+            overlay.querySelector("p").innerText = `امتیاز شما: ${skateScore}`;
+        }
+
+        // --- 4. GAME 2: AIM TRAINER ---
+        let aimScore = 0;
+        let aimTime = 20;
+        let aimTimerInterval;
+        let isAimRunning = false;
+        const targetEl = document.getElementById("aim-target");
+        const boardEl = document.getElementById("aim-board");
+
+        function startAimGame() {
+            document.getElementById("aim-overlay").style.display = "none";
+            isAimRunning = true;
+            aimScore = 0;
+            aimTime = 20;
+            document.getElementById("aim-score").innerText = "0";
+            document.getElementById("aim-timer").innerText = "20";
+
+            moveTarget();
+            targetEl.classList.remove("hidden");
+
+            aimTimerInterval = setInterval(() => {
+                aimTime--;
+                document.getElementById("aim-timer").innerText = aimTime;
+                if (aimTime <= 0) {
+                    endAimGame();
+                }
+            }, 1000);
+        }
+
+        function moveTarget() {
+            const boardWidth = boardEl.clientWidth - 50;
+            const boardHeight = boardEl.clientHeight - 50;
+
+            const randomX = Math.floor(Math.random() * boardWidth);
+            const randomY = Math.floor(Math.random() * boardHeight);
+
+            targetEl.style.left = `${randomX}px`;
+            targetEl.style.top = `${randomY}px`;
+        }
+
+        function hitTarget() {
+            if (!isAimRunning) return;
+            aimScore += 1;
+            document.getElementById("aim-score").innerText = aimScore;
+            moveTarget();
+        }
+
+        function endAimGame() {
+            isAimRunning = false;
+            clearInterval(aimTimerInterval);
+            targetEl.classList.add("hidden");
+            const overlay = document.getElementById("aim-overlay");
+            overlay.style.display = "flex";
+            overlay.querySelector("h3").innerText = "TIME'S UP!";
+            overlay.querySelector("p").innerText = `تعداد اهداف زده شده: ${aimScore}`;
+        }
+
+        // --- 5. GAME 3: REACTION SPEED TEST ---
+        let reactState = "idle"; // idle, waiting, ready
+        let reactStartTime;
+        let reactTimeout;
+        const reactBoard = document.getElementById("react-board");
+
+        function handleReactClick() {
+            const title = document.getElementById("react-title");
+            const desc = document.getElementById("react-desc");
+            const icon = document.getElementById("react-icon");
+
+            if (reactState === "idle") {
+                reactState = "waiting";
+                reactBoard.style.backgroundColor = "#C68B59"; // Orange/Brown Wait
+                title.innerText = "منتظر بمان...";
+                desc.innerText = "به محض سبز شدن صفحه سریع کلیک کن!";
+                icon.className = "fa-solid fa-hourglass-half text-5xl mb-3 text-white animate-spin";
+
+                const randomDelay = 2000 + Math.random() * 3000;
+                reactTimeout = setTimeout(() => {
+                    reactState = "ready";
+                    reactBoard.style.backgroundColor = "#2E7D32"; // Green
+                    title.innerText = "الان کلیک کن!";
+                    icon.className = "fa-solid fa-bolt text-5xl mb-3 text-white animate-bounce";
+                    reactStartTime = Date.now();
+                }, randomDelay);
+
+            } else if (reactState === "waiting") {
+                clearTimeout(reactTimeout);
+                reactState = "idle";
+                reactBoard.style.backgroundColor = "#4A3728";
+                title.innerText = "خیلی زود کلیک کردی!";
+                desc.innerText = "برای شروع دوباره کلیک کن.";
+                icon.className = "fa-solid fa-triangle-exclamation text-5xl mb-3 text-red-400";
+
+            } else if (reactState === "ready") {
+                const reactionTime = Date.now() - reactStartTime;
+                reactState = "idle";
+                reactBoard.style.backgroundColor = "#231810";
+                title.innerText = `${reactionTime} ms`;
+                desc.innerText = "زمان عکس العمل شما! برای تست دوباره کلیک کن.";
+                icon.className = "fa-solid fa-trophy text-5xl mb-3 text-brand-accent";
+            }
+        }
+    </script>
+</body>
+</html>
